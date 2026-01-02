@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Multiplication Function</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        input,
+        button {
+            margin: 10px 0;
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Multiply Two Numbers</h2>
+    <label for="num1">Enter first number:</label><br>
+    <input type="number" id="num1"><br>
+
+    <label for="num2">Enter second number:</label><br>
+    <input type="number" id="num2"><br>
+
+    <button onclick="performMultiplication()">Multiply</button>
+
+    <p id="result"></p>
+
+    <script>
+        function multiply(a, b) {
+            if (typeof a === 'undefined' || typeof b === 'undefined') {
+                return "Error: One or both values are undefined.";
+            }
+            return a * b;
+        }
+
+        function performMultiplication() {
+            const val1 = parseFloat(document.getElementById('num1').value);
+            const val2 = parseFloat(document.getElementById('num2').value);
+            const output = multiply(val1, val2);
+            document.getElementById('result').textContent = "Result: " + output;
+        }
+    </script>
+</body>
+
+</html>
